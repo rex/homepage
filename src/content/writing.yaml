@@ -1,0 +1,28 @@
+# /writing index + /postmortems/[slug] page chrome.
+# The list of posts itself comes from src/content/postmortems/*.mdx —
+# published ones link, drafts show under "in flight".
+
+index:
+  title: "Pierce Moore — Writing"
+  description: "Postmortems and notes from a senior DevOps engineer."
+  eyebrow: "/ writing"
+  heading: "postmortems and notes."
+  # Shown instead of `heading` while nothing is published yet.
+  heading_empty: "postmortems and notes — coming soon."
+  intro: >
+    I'm pulling postmortems forward from the last two years and rewriting the
+    ones worth sharing. They'll land here as I clear them.
+  published_label: "/ published"
+  in_flight_label: "/ in flight"
+  closing: "Until then, the FAQ on the home page is the static version of"
+  closing_quote: "what i think."
+  back: "← return home"
+
+post:
+  kicker: "postmortem"
+  date: "date"
+  duration: "duration"
+  impact: "impact"
+  systems: "systems"
+  draft_notice: "draft — only visible in dev, not built for production."
+  back: "← all writing"

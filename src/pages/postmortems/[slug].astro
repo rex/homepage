@@ -1,14 +1,115 @@
 ---
-// Postmortems route — v1 has no content.
-// At build time, no slugs resolve, so any /postmortems/anything 404s.
+// /postmortems/<slug> — one page per published MDX post in
+// src/content/postmortems/. Drafts also build under `astro dev` for preview
+// (see loadRoutablePostmortems), never in a production build.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadWriting } from '../../lib/content';
+import { loadRoutablePostmortems, type Postmortem } from '../../lib/postmortems';
 
-export function getStaticPaths() {
-  return [];
+export async function getStaticPaths() {
+  const posts = await loadRoutablePostmortems();
+  return posts.map((pm) => ({ params: { slug: pm.id }, props: { pm } }));
 }
 
-const { slug } = Astro.params;
+interface Props {
+  pm: Postmortem;
+}
+
+const { pm } = Astro.props;
+const { post: copy } = await loadWriting();
+const { Content } = await render(pm);
+const { title, date, summary, impact, duration, systems, status } = pm.data;
+
+const meta = [
+  date && { k: copy.date, v: date.toISOString().slice(0, 10) },
+  duration && { k: copy.duration, v: duration },
+  impact && { k: copy.impact, v: impact },
+  systems.length > 0 && { k: copy.systems, v: systems.join(' · ') },
+].filter(Boolean) as { k: string; v: string }[];
 ---
-<html lang="en">
-  <head><title>{slug}</title></head>
-  <body>not built</body>
-</html>
+<BaseLayout title={`${title} — Pierce Moore`} description={summary ?? title}>
+  <article class="page-gutter pt-32 pb-24 max-w-prose">
+    <div class="label-mono mb-3">/ {copy.kicker}</div>
+    <h1 class="display-roman text-3xl text-ink leading-tight">{title}</h1>
+    {status !== 'published' && (
+      <p class="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-accent">{copy.draft_notice}</p>
+    )}
+    {summary && <p class="mt-6 text-base text-ink-muted leading-relaxed">{summary}</p>}
+
+    {meta.length > 0 && (
+      <dl class="pm-meta mt-8">
+        {meta.map((m) => (
+          <div>
+            <dt class="label-mono">{m.k}</dt>
+            <dd class="font-mono text-sm text-ink-dim">{m.v}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <div class="pm-prose mt-10">
+      <Content />
+    </div>
+
+    <div class="mt-14">
+      <a href="/writing" class="font-mono text-xs uppercase tracking-[0.16em] text-accent border border-[color:var(--accent-dim)] px-4 py-2 hover:border-[color:var(--accent)]">{copy.back}</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Metadata header: hairline-ruled key/value rows, like the tiles. */
+  .pm-meta { border-top: 1px solid var(--hairline); }
+  .pm-meta > div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  /* MDX body — no typography plugin, so style the handful of elements
+     postmortems actually use. :global because MDX output isn't scoped. */
+  .pm-prose :global(h2) {
+    font-family: var(--font-display, inherit);
+    font-size: 1.375rem;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 2.5rem 0 0.75rem;
+  }
+  .pm-prose :global(h3) { font-size: 1.1rem; color: var(--ink); margin: 1.75rem 0 0.5rem; }
+  .pm-prose :global(p),
+  .pm-prose :global(li) { color: var(--ink-muted); line-height: 1.7; }
+  .pm-prose :global(p) { margin: 0 0 1rem; }
+  .pm-prose :global(ul),
+  .pm-prose :global(ol) { margin: 0 0 1rem; padding-left: 1.25rem; }
+  .pm-prose :global(ul) { list-style: disc; }
+  .pm-prose :global(ol) { list-style: decimal; }
+  .pm-prose :global(li) { margin: 0.25rem 0; }
+  .pm-prose :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .pm-prose :global(strong) { color: var(--ink); }
+  .pm-prose :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875em;
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  .pm-prose :global(pre) {
+    overflow-x: auto;
+    padding: 1rem;
+    margin: 0 0 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  .pm-prose :global(pre code) { background: none; border: 0; padding: 0; }
+  .pm-prose :global(blockquote) {
+    border-left: 2px solid var(--accent-dim);
+    padding-left: 1rem;
+    margin: 0 0 1rem;
+    font-style: italic;
+  }
+</style>

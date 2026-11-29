@@ -1,0 +1,44 @@
+---
+# Copy this file to src/content/postmortems/<yyyy-mm-short-slug>.mdx.
+# The filename (minus .mdx) becomes the URL: /postmortems/<yyyy-mm-short-slug>.
+# Files starting with "_" are never built, so this template stays private.
+title: "what broke, in plain words"
+status: draft            # draft | published — flip to publish
+date: 2026-01-01         # when the incident happened (required to publish)
+summary: >               # required to publish; shows on /writing
+  One paragraph. What happened, why, and what changed afterward.
+impact: "who/what was affected and how badly"   # required to publish
+duration: "~2h detection → resolution"
+systems: [rke2, etcd]
+---
+
+{/* Blameless, honest, specific. Delete these comments as you go. */}
+
+## Summary
+
+{/* The TL;DR an on-call engineer could read in 30 seconds. */}
+
+## Timeline
+
+{/* Times in local venue time, or UTC — pick one and say which. */}
+
+- **00:00** — first signal
+- **00:00** — detection / page
+- **00:00** — mitigation
+- **00:00** — resolved
+
+## Root cause
+
+{/* The mechanism, not the person. Include the "why did it make sense at the time". */}
+
+## What went well
+
+## What went badly
+
+## Action items
+
+{/* Owner + status. "Done", "in progress", or "won't do, because…" */}
+
+- [ ] item
+
+## What I'd tell past me

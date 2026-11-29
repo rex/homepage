@@ -10,6 +10,7 @@ Shared utility modules. Small surface area — three files.
 
 - `build-info.ts` — exports `PACKAGE_VERSION`, `BUILD_COMMIT`, `BUILD_DATE`, and date-formatting helpers; `PACKAGE_VERSION` is imported directly from `package.json`
 - `content.ts` — loads and validates all `src/content/*.yaml` files; exposes typed accessors
+- `postmortems.ts` — postmortem collection queries, plus `resolveInternalLink()`, which drops links to unbuilt postmortem pages
 - `sparkline.ts` — pure math for rendering the 24-month activity sparklines on practice tiles
 
 ## Invariants

@@ -22,6 +22,8 @@ Loaded via `src/lib/content.ts` using raw Vite imports. Consumers call typed acc
 - `faq.yaml` — Q&A section
 - `contact.yaml` — contact links and copy
 - `error-pages.yaml` — 404 / 5xx content served by CloudFront edge function
+- `writing.yaml` — page copy for /writing and /postmortems/[slug]
+- `postmortems/*.mdx` — **Astro content collection** (schema in `src/content.config.ts`). The filename is the URL slug. Set `status: published` to ship a post. Copy `_template.mdx` to start one.
 
 ## Invariants
 
@@ -30,4 +32,4 @@ Loaded via `src/lib/content.ts` using raw Vite imports. Consumers call typed acc
 
 ## Gotchas
 
-- Loaded via `?raw` Vite import, not Astro content collections — schema validation is manual in `src/lib/content.ts`
+- YAML is loaded via `?raw` Vite import, not Astro content collections — schema validation is manual in `src/lib/content.ts`. The exception is `postmortems/`, which is a real collection.

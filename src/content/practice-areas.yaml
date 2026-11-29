@@ -3,7 +3,8 @@
 # Years: rough estimate, honest
 # Sparkline: 10 values between 0.0 and 1.0, representing activity over ~24 months
 # Last incident/artifact: most recent meaningful work in this domain
-# recent_link: only set it once the target page is live; /postmortems/[slug] builds nothing yet
+# recent_link: /postmortems/<slug> links only render once that post is published;
+#              until then the tile shows plain text (see src/lib/postmortems.ts)
 #
 # lead:     always-visible thesis sentence on the tile
 # expanded: the rest, revealed by the tile's "+ more" toggle
@@ -20,6 +21,7 @@ areas:
       - helm
       - argocd
     recent: "2026-03 — nyc etcd self-removal recovery"
+    recent_link: /postmortems/2026-03-nyc-etcd-self-removal
     lead: >
       Production Kubernetes across 14 physical venues, managed
       through a central Rancher control plane in AWS.
