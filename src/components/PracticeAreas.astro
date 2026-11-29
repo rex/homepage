@@ -1,12 +1,19 @@
 ---
 import type { PracticeArea } from '../lib/content';
 import PracticeTile from './PracticeTile.astro';
+import { resolveInternalLink } from '../lib/postmortems';
 
 export interface Props {
   areas: PracticeArea[];
 }
 
-const { areas } = Astro.props;
+const { areas: rawAreas } = Astro.props;
+
+// Drop any recent_link whose target isn't built (e.g. an unpublished
+// postmortem). The tile then renders plain text instead of a 404 link.
+const areas = await Promise.all(
+  rawAreas.map(async (area) => ({ ...area, recent_link: await resolveInternalLink(area.recent_link) })),
+);
 ---
 <section id="practice-areas" class="page-gutter relative pt-24 pb-20" aria-labelledby="practice-areas-heading">
   <div class="margin-mark hidden md:block" data-boot style="--boot-delay: 650ms;">

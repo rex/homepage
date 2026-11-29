@@ -13,7 +13,7 @@ Things deliberately out of v0.1.0. Captured here so they don't pile up in the he
 ## Big rocks
 
 - **`/ask` query interface** — model-backed Q&A, replacing the FAQ as the primary "what i think" surface. Stub returns 501 from the CloudFront Function in [`infra/functions/edge.js`](infra/functions/edge.js).
-- **Postmortems** — MDX content under `src/content/postmortems/`. Template route at `src/pages/postmortems/[slug].astro` is built but `getStaticPaths()` returns `[]` until content lands.
+- **Postmortems** — the collection, route, and template are live (see CHANGELOG, Unreleased). Four drafts are in `src/content/postmortems/`. What's left is writing them and flipping `status: published`.
 - **Knowledge section** — technology-scoped runbooks (kubernetes, etcd, longhorn, observability). Different shape from postmortems; closer to "small reference cards."
 - **Tools / projects showcase** — the rancher mcp server, the homelab observability stack, the nfc fossil dig station. Each gets a card with status, repo link, postmortem link.
 - **Boot-sequence Linus grace note** — Pierce loves the idea of a tiny Linus fading in at the end of boot for one subtle pulse, then settling. Approved in concept; gated on getting the motion *exactly* right (not cheesy, must be intentional). Specific design TBD.

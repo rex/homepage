@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- Postmortems are an MDX content collection in `src/content/postmortems/`
+  (`src/content.config.ts`). The frontmatter is checked by a schema, and a published
+  post must have `date`, `summary` and `impact`.
+- `/postmortems/<slug>` renders published posts with a metadata header and prose
+  styles. Drafts render only under `astro dev`.
+- The authoring template is `src/content/postmortems/_template.mdx`. Files that start
+  with `_` are never built.
+- `/writing` is built from the collection. Published posts link to their pages, and
+  drafts are listed as "in flight". Its copy moved to `src/content/writing.yaml`.
+### Changed
+- A practice tile's `recent_link` to a postmortem renders only once that post is
+  published, and shows plain text until then. The Kubernetes tile links to the etcd
+  postmortem again, so the link appears on its own when that post ships.
+
 ## [1.2.0] — 2026-11-25
 
 - Published the portfolio at `/portfolio` with 56 case pages, 65 archive entries,

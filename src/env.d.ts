@@ -1,4 +1,5 @@
 /// <reference types="astro/client" />
+/// <reference path="../.astro/types.d.ts" />
 
 interface ImportMetaEnv {
   readonly VITE_BUILD_COMMIT: string;

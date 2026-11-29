@@ -8,6 +8,7 @@ import contactYaml from '../content/contact.yaml?raw';
 import errorYaml from '../content/error-pages.yaml?raw';
 import offTheClockYaml from '../content/off-the-clock.yaml?raw';
 import animationLabYaml from '../content/animation-lab.yaml?raw';
+import writingYaml from '../content/writing.yaml?raw';
 
 export interface HeroContent {
   name: string;
@@ -89,6 +90,31 @@ export interface AnimationLabContent {
   }[];
 }
 
+export interface WritingContent {
+  index: {
+    title: string;
+    description: string;
+    eyebrow: string;
+    heading: string;
+    heading_empty: string;
+    intro: string;
+    published_label: string;
+    in_flight_label: string;
+    closing: string;
+    closing_quote: string;
+    back: string;
+  };
+  post: {
+    kicker: string;
+    date: string;
+    duration: string;
+    impact: string;
+    systems: string;
+    draft_notice: string;
+    back: string;
+  };
+}
+
 const heroData = yaml.parse(heroYaml) as HeroContent;
 const practiceData = yaml.parse(practiceYaml) as { areas: PracticeArea[] };
 const careerData = yaml.parse(careerYaml) as { entries: CareerEntry[] };
@@ -97,6 +123,7 @@ const contactData = yaml.parse(contactYaml) as ContactContent;
 const errorData = yaml.parse(errorYaml) as ErrorPagesContent;
 const offTheClockData = yaml.parse(offTheClockYaml) as OffTheClockContent;
 const animationLabData = yaml.parse(animationLabYaml) as AnimationLabContent;
+const writingData = yaml.parse(writingYaml) as WritingContent;
 
 export const loadHero = async (): Promise<HeroContent> => heroData;
 export const loadPracticeAreas = async (): Promise<PracticeArea[]> => practiceData.areas;
@@ -106,3 +133,4 @@ export const loadContact = async (): Promise<ContactContent> => contactData;
 export const loadErrorPages = async (): Promise<ErrorPagesContent> => errorData;
 export const loadOffTheClock = async (): Promise<OffTheClockContent> => offTheClockData;
 export const loadAnimationLab = async (): Promise<AnimationLabContent> => animationLabData;
+export const loadWriting = async (): Promise<WritingContent> => writingData;
